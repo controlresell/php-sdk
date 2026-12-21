@@ -57,9 +57,11 @@ class Offer implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
+        'id' => 'string',
         'price' => '\ControlResell\Generated\Model\Money',
         'original_price' => '\ControlResell\Generated\Model\Money',
-        'status' => 'string'
+        'status' => 'string',
+        'transaction_id' => 'string'
     ];
 
     /**
@@ -70,9 +72,11 @@ class Offer implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'id' => 'uuid',
         'price' => null,
         'original_price' => null,
-        'status' => null
+        'status' => null,
+        'transaction_id' => 'uuid'
     ];
 
     /**
@@ -81,9 +85,11 @@ class Offer implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'id' => false,
         'price' => false,
         'original_price' => false,
-        'status' => false
+        'status' => false,
+        'transaction_id' => true
     ];
 
     /**
@@ -172,9 +178,11 @@ class Offer implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'id' => 'id',
         'price' => 'price',
         'original_price' => 'originalPrice',
-        'status' => 'status'
+        'status' => 'status',
+        'transaction_id' => 'transactionId'
     ];
 
     /**
@@ -183,9 +191,11 @@ class Offer implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'id' => 'setId',
         'price' => 'setPrice',
         'original_price' => 'setOriginalPrice',
-        'status' => 'setStatus'
+        'status' => 'setStatus',
+        'transaction_id' => 'setTransactionId'
     ];
 
     /**
@@ -194,9 +204,11 @@ class Offer implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'id' => 'getId',
         'price' => 'getPrice',
         'original_price' => 'getOriginalPrice',
-        'status' => 'getStatus'
+        'status' => 'getStatus',
+        'transaction_id' => 'getTransactionId'
     ];
 
     /**
@@ -256,9 +268,11 @@ class Offer implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('price', $data ?? [], null);
         $this->setIfExists('original_price', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('transaction_id', $data ?? [], null);
     }
 
     /**
@@ -288,6 +302,9 @@ class Offer implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         if ($this->container['price'] === null) {
             $invalidProperties[] = "'price' can't be null";
         }
@@ -311,6 +328,33 @@ class Offer implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets id
+     *
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param string $id id
+     *
+     * @return self
+     */
+    public function setId($id)
+    {
+        if (is_null($id)) {
+            throw new \InvalidArgumentException('non-nullable id cannot be null');
+        }
+        $this->container['id'] = $id;
+
+        return $this;
+    }
 
     /**
      * Gets price
@@ -389,6 +433,40 @@ class Offer implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable status cannot be null');
         }
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets transaction_id
+     *
+     * @return string|null
+     */
+    public function getTransactionId()
+    {
+        return $this->container['transaction_id'];
+    }
+
+    /**
+     * Sets transaction_id
+     *
+     * @param string|null $transaction_id transaction_id
+     *
+     * @return self
+     */
+    public function setTransactionId($transaction_id)
+    {
+        if (is_null($transaction_id)) {
+            array_push($this->openAPINullablesSetToNull, 'transaction_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('transaction_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['transaction_id'] = $transaction_id;
 
         return $this;
     }

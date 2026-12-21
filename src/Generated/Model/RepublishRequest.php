@@ -60,8 +60,10 @@ class RepublishRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'account_ids' => 'string[]',
         'price_drop' => '\ControlResell\Generated\Model\PriceDropRequest',
         'price_variation' => 'string',
+        'target_price' => '\ControlResell\Generated\Model\Money',
         'allow_if_deleted' => 'bool',
-        'scheduled_at' => '\DateTime'
+        'scheduled_at' => '\DateTime',
+        'ai_photos' => '\ControlResell\Generated\Model\RepublishAiPhotos'
     ];
 
     /**
@@ -75,8 +77,10 @@ class RepublishRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'account_ids' => 'uuid',
         'price_drop' => null,
         'price_variation' => null,
+        'target_price' => null,
         'allow_if_deleted' => null,
-        'scheduled_at' => 'date-time'
+        'scheduled_at' => 'date-time',
+        'ai_photos' => null
     ];
 
     /**
@@ -88,8 +92,10 @@ class RepublishRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'account_ids' => true,
         'price_drop' => true,
         'price_variation' => true,
+        'target_price' => true,
         'allow_if_deleted' => true,
-        'scheduled_at' => true
+        'scheduled_at' => true,
+        'ai_photos' => true
     ];
 
     /**
@@ -181,8 +187,10 @@ class RepublishRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'account_ids' => 'accountIds',
         'price_drop' => 'priceDrop',
         'price_variation' => 'priceVariation',
+        'target_price' => 'targetPrice',
         'allow_if_deleted' => 'allowIfDeleted',
-        'scheduled_at' => 'scheduledAt'
+        'scheduled_at' => 'scheduledAt',
+        'ai_photos' => 'aiPhotos'
     ];
 
     /**
@@ -194,8 +202,10 @@ class RepublishRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'account_ids' => 'setAccountIds',
         'price_drop' => 'setPriceDrop',
         'price_variation' => 'setPriceVariation',
+        'target_price' => 'setTargetPrice',
         'allow_if_deleted' => 'setAllowIfDeleted',
-        'scheduled_at' => 'setScheduledAt'
+        'scheduled_at' => 'setScheduledAt',
+        'ai_photos' => 'setAiPhotos'
     ];
 
     /**
@@ -207,8 +217,10 @@ class RepublishRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'account_ids' => 'getAccountIds',
         'price_drop' => 'getPriceDrop',
         'price_variation' => 'getPriceVariation',
+        'target_price' => 'getTargetPrice',
         'allow_if_deleted' => 'getAllowIfDeleted',
-        'scheduled_at' => 'getScheduledAt'
+        'scheduled_at' => 'getScheduledAt',
+        'ai_photos' => 'getAiPhotos'
     ];
 
     /**
@@ -271,8 +283,10 @@ class RepublishRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('account_ids', $data ?? [], null);
         $this->setIfExists('price_drop', $data ?? [], null);
         $this->setIfExists('price_variation', $data ?? [], null);
+        $this->setIfExists('target_price', $data ?? [], null);
         $this->setIfExists('allow_if_deleted', $data ?? [], null);
         $this->setIfExists('scheduled_at', $data ?? [], null);
+        $this->setIfExists('ai_photos', $data ?? [], null);
     }
 
     /**
@@ -420,6 +434,40 @@ class RepublishRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets target_price
+     *
+     * @return \ControlResell\Generated\Model\Money|null
+     */
+    public function getTargetPrice()
+    {
+        return $this->container['target_price'];
+    }
+
+    /**
+     * Sets target_price
+     *
+     * @param \ControlResell\Generated\Model\Money|null $target_price target_price
+     *
+     * @return self
+     */
+    public function setTargetPrice($target_price)
+    {
+        if (is_null($target_price)) {
+            array_push($this->openAPINullablesSetToNull, 'target_price');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('target_price', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['target_price'] = $target_price;
+
+        return $this;
+    }
+
+    /**
      * Gets allow_if_deleted
      *
      * @return bool|null
@@ -483,6 +531,40 @@ class RepublishRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['scheduled_at'] = $scheduled_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets ai_photos
+     *
+     * @return \ControlResell\Generated\Model\RepublishAiPhotos|null
+     */
+    public function getAiPhotos()
+    {
+        return $this->container['ai_photos'];
+    }
+
+    /**
+     * Sets ai_photos
+     *
+     * @param \ControlResell\Generated\Model\RepublishAiPhotos|null $ai_photos ai_photos
+     *
+     * @return self
+     */
+    public function setAiPhotos($ai_photos)
+    {
+        if (is_null($ai_photos)) {
+            array_push($this->openAPINullablesSetToNull, 'ai_photos');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ai_photos', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['ai_photos'] = $ai_photos;
 
         return $this;
     }

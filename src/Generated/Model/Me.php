@@ -59,7 +59,8 @@ class Me implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'id' => 'int',
         'username' => 'string',
-        'currency' => 'string'
+        'currency' => 'string',
+        'language' => 'string'
     ];
 
     /**
@@ -72,7 +73,8 @@ class Me implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'id' => 'int64',
         'username' => null,
-        'currency' => null
+        'currency' => null,
+        'language' => null
     ];
 
     /**
@@ -83,7 +85,8 @@ class Me implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'id' => false,
         'username' => false,
-        'currency' => true
+        'currency' => true,
+        'language' => true
     ];
 
     /**
@@ -174,7 +177,8 @@ class Me implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'id' => 'id',
         'username' => 'username',
-        'currency' => 'currency'
+        'currency' => 'currency',
+        'language' => 'language'
     ];
 
     /**
@@ -185,7 +189,8 @@ class Me implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'id' => 'setId',
         'username' => 'setUsername',
-        'currency' => 'setCurrency'
+        'currency' => 'setCurrency',
+        'language' => 'setLanguage'
     ];
 
     /**
@@ -196,7 +201,8 @@ class Me implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'id' => 'getId',
         'username' => 'getUsername',
-        'currency' => 'getCurrency'
+        'currency' => 'getCurrency',
+        'language' => 'getLanguage'
     ];
 
     /**
@@ -259,6 +265,7 @@ class Me implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('username', $data ?? [], null);
         $this->setIfExists('currency', $data ?? [], null);
+        $this->setIfExists('language', $data ?? [], null);
     }
 
     /**
@@ -393,6 +400,40 @@ class Me implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['currency'] = $currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets language
+     *
+     * @return string|null
+     */
+    public function getLanguage()
+    {
+        return $this->container['language'];
+    }
+
+    /**
+     * Sets language
+     *
+     * @param string|null $language language
+     *
+     * @return self
+     */
+    public function setLanguage($language)
+    {
+        if (is_null($language)) {
+            array_push($this->openAPINullablesSetToNull, 'language');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('language', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['language'] = $language;
 
         return $this;
     }

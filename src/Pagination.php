@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace ControlResell;
 
 use ControlResell\Generated\Model\Account;
+use ControlResell\Generated\Model\ActivityEvent;
+use ControlResell\Generated\Model\AiPhoto;
+use ControlResell\Generated\Model\AiRepublicationBackground;
 use ControlResell\Generated\Model\CatalogBrand;
 use ControlResell\Generated\Model\CatalogCategory;
 use ControlResell\Generated\Model\CatalogSize;
@@ -13,9 +16,11 @@ use ControlResell\Generated\Model\Conversation;
 use ControlResell\Generated\Model\Customer;
 use ControlResell\Generated\Model\Favorite;
 use ControlResell\Generated\Model\Item;
+use ControlResell\Generated\Model\ItemHistoryEntry;
 use ControlResell\Generated\Model\Message;
 use ControlResell\Generated\Model\Order;
 use ControlResell\Generated\Model\OrderLabel;
+use ControlResell\Generated\Model\SavedFilter;
 use ControlResell\Generated\Model\WebhookDelivery;
 use ControlResell\Generated\Model\WebhookEvent;
 
@@ -188,5 +193,45 @@ trait Pagination
         $type = $types === null || $types === [] ? null : implode(',', $types);
 
         return self::paginate(fn (?string $cursor) => $this->webhooks->listWebhookEvents($since, $type, $pageSize, $cursor));
+    }
+
+    /**
+     * The seller's activity, most recent first. $kinds keeps these kinds of event; $from is inclusive and $to exclusive.
+     *
+     * @param list<string>|null $kinds
+     * @return \Generator<int, ActivityEvent>
+     */
+    public function listAllActivity(
+        ?\DateTimeInterface $from = null,
+        ?\DateTimeInterface $to = null,
+        ?array $kinds = null,
+        ?string $accountId = null,
+        int $pageSize = 50,
+    ): \Generator {
+        return self::paginate(fn (?string $cursor) => $this->activity->listActivity($pageSize, $cursor, $from, $to, $kinds, $accountId));
+    }
+
+    /** @return \Generator<int, ItemHistoryEntry> */
+    public function listAllItemHistory(int $id, int $pageSize = 50): \Generator
+    {
+        return self::paginate(fn (?string $cursor) => $this->items->listItemHistory($id, $pageSize, $cursor));
+    }
+
+    /** @return \Generator<int, SavedFilter> */
+    public function listAllSavedFilters(int $pageSize = 50): \Generator
+    {
+        return self::paginate(fn (?string $cursor) => $this->savedFilters->listSavedFilters($pageSize, $cursor));
+    }
+
+    /** @return \Generator<int, AiPhoto> */
+    public function listAllAiPhotos(int $itemId, int $pageSize = 50): \Generator
+    {
+        return self::paginate(fn (?string $cursor) => $this->aiPhotos->listAiPhotos($itemId, $pageSize, $cursor));
+    }
+
+    /** @return \Generator<int, AiRepublicationBackground> */
+    public function listAllAiRepublicationBackgrounds(int $pageSize = 50): \Generator
+    {
+        return self::paginate(fn (?string $cursor) => $this->aiPhotos->listAiRepublicationBackgrounds($pageSize, $cursor));
     }
 }
