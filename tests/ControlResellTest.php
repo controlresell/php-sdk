@@ -106,7 +106,7 @@ final class ControlResellTest extends TestCase
         self::assertNull($item->getEstimatedPrice());
         self::assertSame('A_VALUE_ADDED_LATER', $item->getSex());
         self::assertSame('Bearer cr_live_test', $this->sent[0]->getHeaderLine('Authorization'));
-        self::assertSame('controlresell-php/1.2.0', $this->sent[0]->getHeaderLine('User-Agent'));
+        self::assertSame('controlresell-php/' . ControlResell::VERSION, $this->sent[0]->getHeaderLine('User-Agent'));
         self::assertSame('https://api.test/api/public/v1/items/42', (string) $this->sent[0]->getUri());
         self::assertFalse($this->sent[0]->hasHeader('Idempotency-Key'));
     }

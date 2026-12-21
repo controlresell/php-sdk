@@ -208,6 +208,8 @@ trait Pagination
         ?string $accountId = null,
         int $pageSize = 50,
     ): \Generator {
+        $kinds = $kinds === [] ? null : $kinds;
+
         return self::paginate(fn (?string $cursor) => $this->activity->listActivity($pageSize, $cursor, $from, $to, $kinds, $accountId));
     }
 
