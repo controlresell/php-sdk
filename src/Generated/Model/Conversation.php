@@ -64,6 +64,7 @@ class Conversation implements ModelInterface, ArrayAccess, \JsonSerializable
         'buyer_id' => 'string',
         'unread' => 'bool',
         'pinned' => 'bool',
+        'ai_enabled' => 'bool',
         'last_message' => '\ControlResell\Generated\Model\Message',
         'last_message_at' => '\DateTime',
         'updated_at' => '\DateTime'
@@ -84,6 +85,7 @@ class Conversation implements ModelInterface, ArrayAccess, \JsonSerializable
         'buyer_id' => null,
         'unread' => null,
         'pinned' => null,
+        'ai_enabled' => null,
         'last_message' => null,
         'last_message_at' => 'date-time',
         'updated_at' => 'date-time'
@@ -102,6 +104,7 @@ class Conversation implements ModelInterface, ArrayAccess, \JsonSerializable
         'buyer_id' => true,
         'unread' => false,
         'pinned' => false,
+        'ai_enabled' => false,
         'last_message' => true,
         'last_message_at' => true,
         'updated_at' => false
@@ -200,6 +203,7 @@ class Conversation implements ModelInterface, ArrayAccess, \JsonSerializable
         'buyer_id' => 'buyerId',
         'unread' => 'unread',
         'pinned' => 'pinned',
+        'ai_enabled' => 'aiEnabled',
         'last_message' => 'lastMessage',
         'last_message_at' => 'lastMessageAt',
         'updated_at' => 'updatedAt'
@@ -218,6 +222,7 @@ class Conversation implements ModelInterface, ArrayAccess, \JsonSerializable
         'buyer_id' => 'setBuyerId',
         'unread' => 'setUnread',
         'pinned' => 'setPinned',
+        'ai_enabled' => 'setAiEnabled',
         'last_message' => 'setLastMessage',
         'last_message_at' => 'setLastMessageAt',
         'updated_at' => 'setUpdatedAt'
@@ -236,6 +241,7 @@ class Conversation implements ModelInterface, ArrayAccess, \JsonSerializable
         'buyer_id' => 'getBuyerId',
         'unread' => 'getUnread',
         'pinned' => 'getPinned',
+        'ai_enabled' => 'getAiEnabled',
         'last_message' => 'getLastMessage',
         'last_message_at' => 'getLastMessageAt',
         'updated_at' => 'getUpdatedAt'
@@ -305,6 +311,7 @@ class Conversation implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('buyer_id', $data ?? [], null);
         $this->setIfExists('unread', $data ?? [], null);
         $this->setIfExists('pinned', $data ?? [], null);
+        $this->setIfExists('ai_enabled', $data ?? [], null);
         $this->setIfExists('last_message', $data ?? [], null);
         $this->setIfExists('last_message_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
@@ -348,6 +355,9 @@ class Conversation implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['pinned'] === null) {
             $invalidProperties[] = "'pinned' can't be null";
+        }
+        if ($this->container['ai_enabled'] === null) {
+            $invalidProperties[] = "'ai_enabled' can't be null";
         }
         if ($this->container['updated_at'] === null) {
             $invalidProperties[] = "'updated_at' can't be null";
@@ -573,6 +583,33 @@ class Conversation implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable pinned cannot be null');
         }
         $this->container['pinned'] = $pinned;
+
+        return $this;
+    }
+
+    /**
+     * Gets ai_enabled
+     *
+     * @return bool
+     */
+    public function getAiEnabled()
+    {
+        return $this->container['ai_enabled'];
+    }
+
+    /**
+     * Sets ai_enabled
+     *
+     * @param bool $ai_enabled ai_enabled
+     *
+     * @return self
+     */
+    public function setAiEnabled($ai_enabled)
+    {
+        if (is_null($ai_enabled)) {
+            throw new \InvalidArgumentException('non-nullable ai_enabled cannot be null');
+        }
+        $this->container['ai_enabled'] = $ai_enabled;
 
         return $this;
     }

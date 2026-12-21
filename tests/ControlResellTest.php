@@ -12,11 +12,32 @@ use ControlResell\Exception\ControlResellError;
 use ControlResell\Exception\NotFoundException;
 use ControlResell\Exception\RateLimitException;
 use ControlResell\Exception\ServerException;
+use ControlResell\Generated\Model\AiAnalysisSettingsUpdateRequest;
+use ControlResell\Generated\Model\AiPhotoCreateRequest;
+use ControlResell\Generated\Model\AnswerOfferRequest;
+use ControlResell\Generated\Model\CancelActionRequest;
+use ControlResell\Generated\Model\ClosetPromotionAutoRequest;
+use ControlResell\Generated\Model\ConversationAiRequest;
+use ControlResell\Generated\Model\FileImportRequest;
+use ControlResell\Generated\Model\GoalsUpdateRequest;
 use ControlResell\Generated\Model\Item;
 use ControlResell\Generated\Model\ItemCreateRequest;
+use ControlResell\Generated\Model\ItemFromPhotosRequest;
+use ControlResell\Generated\Model\ItemPriceSimulationRequest;
+use ControlResell\Generated\Model\LabelSettingsUpdateRequest;
+use ControlResell\Generated\Model\MeUpdateRequest;
+use ControlResell\Generated\Model\NotificationSettingsUpdateRequest;
+use ControlResell\Generated\Model\PlatformListingUpdateRequest;
 use ControlResell\Generated\Model\PriceDropRequest;
 use ControlResell\Generated\Model\PublishRequest;
+use ControlResell\Generated\Model\PurchasePriceApplicationRequest;
+use ControlResell\Generated\Model\PurchasePriceSimulationRequest;
 use ControlResell\Generated\Model\RepublishRequest;
+use ControlResell\Generated\Model\SavedFilterCreateRequest;
+use ControlResell\Generated\Model\SavedFilterUpdateRequest;
+use ControlResell\Generated\Model\ShippingExtensionRequest;
+use ControlResell\Generated\Model\SubscriptionCancellationRequest;
+use ControlResell\Generated\Model\SubscriptionPauseRequest;
 use ControlResell\RetryPolicy;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Handler\MockHandler;
@@ -85,7 +106,7 @@ final class ControlResellTest extends TestCase
         self::assertNull($item->getEstimatedPrice());
         self::assertSame('A_VALUE_ADDED_LATER', $item->getSex());
         self::assertSame('Bearer cr_live_test', $this->sent[0]->getHeaderLine('Authorization'));
-        self::assertSame('controlresell-php/1.0.0', $this->sent[0]->getHeaderLine('User-Agent'));
+        self::assertSame('controlresell-php/' . ControlResell::VERSION, $this->sent[0]->getHeaderLine('User-Agent'));
         self::assertSame('https://api.test/api/public/v1/items/42', (string) $this->sent[0]->getUri());
         self::assertFalse($this->sent[0]->hasHeader('Idempotency-Key'));
     }
@@ -339,5 +360,132 @@ final class ControlResellTest extends TestCase
         $data = (array) $events[0]->getData();
         self::assertSame(42, $data['itemId']);
         self::assertSame('12.50', $data['price']);
+    }
+
+    private const ID = '0b6f3c1e-8d43-4a4c-9a55-7f1f2c3d4e5f';
+
+    /** @return iterable<string, array{string, string, bool, \Closure(ControlResell): mixed}> */
+    public static function newRoutes(): iterable
+    {
+        $id = self::ID;
+        $routes = [
+            ['PATCH', '/me', false, fn (ControlResell $c) => $c->me->updateMe(new MeUpdateRequest())],
+            ['GET', '/subscription', false, fn (ControlResell $c) => $c->me->getSubscription()],
+            ['PUT', '/subscription/cancellation', false, fn (ControlResell $c) => $c->me->cancelSubscription(new SubscriptionCancellationRequest())],
+            ['DELETE', '/subscription/cancellation', false, fn (ControlResell $c) => $c->me->undoSubscriptionCancellation()],
+            ['PUT', '/subscription/pause', false, fn (ControlResell $c) => $c->me->pauseSubscription(new SubscriptionPauseRequest())],
+            ['DELETE', '/subscription/pause', false, fn (ControlResell $c) => $c->me->resumeSubscription()],
+            ['GET', '/goals', false, fn (ControlResell $c) => $c->me->getGoals()],
+            ['PATCH', '/goals', false, fn (ControlResell $c) => $c->me->updateGoals(new GoalsUpdateRequest())],
+            ['GET', '/notifications/settings', false, fn (ControlResell $c) => $c->notifications->getNotificationSettings()],
+            ['PATCH', '/notifications/settings', false, fn (ControlResell $c) => $c->notifications->updateNotificationSettings(new NotificationSettingsUpdateRequest())],
+            ['DELETE', "/accounts/$id/lock", false, fn (ControlResell $c) => $c->accounts->unlockAccount($id)],
+            ['DELETE', "/accounts/$id/restriction", false, fn (ControlResell $c) => $c->accounts->liftAccountRestriction($id)],
+            ['GET', "/accounts/$id/closet-promotion", false, fn (ControlResell $c) => $c->accounts->getClosetPromotion($id)],
+            ['PUT', "/accounts/$id/closet-promotion/auto", false, fn (ControlResell $c) => $c->accounts->setClosetPromotionAuto($id, new ClosetPromotionAutoRequest())],
+            ['DELETE', '/items/42/listings/l1', false, fn (ControlResell $c) => $c->items->deleteItemListing(42, 'l1')],
+            ['GET', '/items/42/price-estimation', false, fn (ControlResell $c) => $c->items->getItemPriceEstimation(42)],
+            ['POST', '/items/42/price-estimation/simulate', true, fn (ControlResell $c) => $c->items->simulateItemPriceEstimation(42, new ItemPriceSimulationRequest())],
+            ['POST', '/items/42/update-listings', true, fn (ControlResell $c) => $c->items->updateItemListings(42)],
+            ['POST', '/items/42/cancel', true, fn (ControlResell $c) => $c->items->cancelItemAction(42, new CancelActionRequest())],
+            ['PATCH', '/items/42/platform-listings/vinted', false, fn (ControlResell $c) => $c->items->updatePlatformListing(42, 'vinted', new PlatformListingUpdateRequest())],
+            ['POST', '/items/42/analysis', true, fn (ControlResell $c) => $c->items->analyzeItem(42)],
+            ['GET', '/items/42/analysis', false, fn (ControlResell $c) => $c->items->getItemAnalysis(42)],
+            ['GET', '/items/ai-analysis-settings', false, fn (ControlResell $c) => $c->items->getAiAnalysisSettings()],
+            ['PUT', '/items/ai-analysis-settings', false, fn (ControlResell $c) => $c->items->updateAiAnalysisSettings(new AiAnalysisSettingsUpdateRequest())],
+            ['POST', '/items/purchase-prices/simulate', true, fn (ControlResell $c) => $c->items->simulatePurchasePrices(new PurchasePriceSimulationRequest())],
+            ['POST', '/items/purchase-prices/apply', true, fn (ControlResell $c) => $c->items->applyPurchasePrices(new PurchasePriceApplicationRequest())],
+            ['POST', '/items/analysis', true, fn (ControlResell $c) => $c->items->createItemFromPhotos(new ItemFromPhotosRequest())],
+            ['GET', '/conversations/c1/items', false, fn (ControlResell $c) => $c->conversations->listConversationItems('c1')],
+            ['PUT', '/conversations/c1/offers/o1', false, fn (ControlResell $c) => $c->conversations->answerOffer('c1', 'o1', new AnswerOfferRequest(['accept' => true]))],
+            ['PUT', '/conversations/c1/ai', false, fn (ControlResell $c) => $c->conversations->setConversationAi('c1', new ConversationAiRequest())],
+            ['POST', '/conversations/c1/shipping-extension', true, fn (ControlResell $c) => $c->conversations->requestShippingExtension('c1', new ShippingExtensionRequest())],
+            ['GET', '/conversations/c1/shipping-extension', false, fn (ControlResell $c) => $c->conversations->getShippingExtension('c1')],
+            ['GET', '/orders/label-settings', false, fn (ControlResell $c) => $c->orders->getLabelSettings()],
+            ['PUT', '/orders/label-settings', false, fn (ControlResell $c) => $c->orders->updateLabelSettings(new LabelSettingsUpdateRequest())],
+            ['POST', '/orders/o1/invoice', true, fn (ControlResell $c) => $c->orders->makeOrderInvoice('o1')],
+            ['POST', '/saved-filters', true, fn (ControlResell $c) => $c->savedFilters->createSavedFilter(new SavedFilterCreateRequest())],
+            ['PUT', "/saved-filters/$id", false, fn (ControlResell $c) => $c->savedFilters->updateSavedFilter($id, new SavedFilterUpdateRequest())],
+            ['POST', '/files/import', true, fn (ControlResell $c) => $c->files->importFile(new FileImportRequest(['url' => 'https://example.com/a.jpg']))],
+            ['GET', "/files/$id", false, fn (ControlResell $c) => $c->files->getFile($id)],
+            ['GET', '/ai-photos/offer', false, fn (ControlResell $c) => $c->aiPhotos->getAiPhotoOffer()],
+            ['POST', '/ai-photos', true, fn (ControlResell $c) => $c->aiPhotos->createAiPhoto(new AiPhotoCreateRequest())],
+            ['GET', "/ai-photos/$id", false, fn (ControlResell $c) => $c->aiPhotos->getAiPhoto($id)],
+            ['POST', "/ai-photos/$id/keep", true, fn (ControlResell $c) => $c->aiPhotos->keepAiPhoto($id)],
+            ['POST', "/ai-photos/$id/discard", true, fn (ControlResell $c) => $c->aiPhotos->discardAiPhoto($id)],
+        ];
+        foreach ($routes as [$method, $path, $idempotent, $call]) {
+            yield "$method $path" => [$method, $path, $idempotent, $call];
+        }
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('newRoutes')]
+    public function testANewRouteUsesItsMethodAndPath(string $method, string $path, bool $idempotent, \Closure $call): void
+    {
+        $client = $this->client([self::json(200, [])]);
+        $call($client);
+        self::assertCount(1, $this->sent);
+        self::assertSame($method, $this->sent[0]->getMethod());
+        self::assertSame('/api/public/v1' . $path, $this->sent[0]->getUri()->getPath());
+        self::assertSame($idempotent, $this->sent[0]->hasHeader('Idempotency-Key'));
+    }
+
+    public function testDeleteAccountSendsTheNameAndResolvesOn204(): void
+    {
+        $client = $this->client([new Response(204), new Response(204)]);
+        $client->accounts->deleteAccount(self::ID, 'My closet');
+        $client->savedFilters->deleteSavedFilter(self::ID);
+        self::assertSame('DELETE', $this->sent[0]->getMethod());
+        parse_str($this->sent[0]->getUri()->getQuery(), $query);
+        self::assertSame(['name' => 'My closet'], $query);
+        self::assertSame('/api/public/v1/saved-filters/' . self::ID, $this->sent[1]->getUri()->getPath());
+    }
+
+    public function testARefusedAccountDeletionIsTyped(): void
+    {
+        $client = $this->client([self::error(422, 'account_name_mismatch')]);
+        try {
+            $client->accounts->deleteAccount(self::ID, 'x');
+            self::fail('A 422 is thrown.');
+        } catch (ControlResellError $e) {
+            self::assertSame(422, $e->status);
+            self::assertSame('account_name_mismatch', $e->errorCode);
+        }
+    }
+
+    public function testANewWriteKeepsTheSameIdempotencyKeyAcrossRetries(): void
+    {
+        $client = $this->client([self::error(503, 'unavailable'), self::json(202, [])]);
+        $client->aiPhotos->createAiPhoto(new AiPhotoCreateRequest());
+        self::assertCount(2, $this->sent);
+        self::assertNotSame('', $this->sent[0]->getHeaderLine('Idempotency-Key'));
+        self::assertSame($this->sent[0]->getHeaderLine('Idempotency-Key'), $this->sent[1]->getHeaderLine('Idempotency-Key'));
+    }
+
+    /** @return iterable<string, array{string, \Closure(ControlResell): \Generator}> */
+    public static function newPagination(): iterable
+    {
+        yield 'activity' => ['/activity', fn (ControlResell $c) => $c->listAllActivity(kinds: ['PUBLICATION'], accountId: 'a1', pageSize: 1)];
+        yield 'item history' => ['/items/42/history', fn (ControlResell $c) => $c->listAllItemHistory(42, pageSize: 1)];
+        yield 'saved filters' => ['/saved-filters', fn (ControlResell $c) => $c->listAllSavedFilters(pageSize: 1)];
+        yield 'AI photos' => ['/ai-photos', fn (ControlResell $c) => $c->listAllAiPhotos(42, pageSize: 1)];
+        yield 'AI republication backgrounds' => ['/ai-photos/republication-backgrounds', fn (ControlResell $c) => $c->listAllAiRepublicationBackgrounds(pageSize: 1)];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('newPagination')]
+    public function testANewListFollowsTheCursorWithTheSameFilters(string $path, \Closure $iterate): void
+    {
+        $client = $this->client([
+            self::json(200, ['data' => [['id' => 'e1']], 'nextCursor' => 'c2']),
+            self::json(200, ['data' => [['id' => 'e2']], 'nextCursor' => null]),
+        ]);
+        self::assertCount(2, iterator_to_array($iterate($client), false));
+        self::assertCount(2, $this->sent);
+        self::assertSame('/api/public/v1' . $path, $this->sent[0]->getUri()->getPath());
+        parse_str($this->sent[0]->getUri()->getQuery(), $first);
+        parse_str($this->sent[1]->getUri()->getQuery(), $second);
+        self::assertSame('c2', $second['cursor']);
+        unset($second['cursor']);
+        self::assertSame($first, $second);
     }
 }

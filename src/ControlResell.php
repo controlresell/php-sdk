@@ -5,13 +5,18 @@ declare(strict_types=1);
 namespace ControlResell;
 
 use ControlResell\Generated\Api\AccountsApi;
+use ControlResell\Generated\Api\ActivityApi;
+use ControlResell\Generated\Api\AiPhotosApi;
 use ControlResell\Generated\Api\CatalogsApi;
 use ControlResell\Generated\Api\ConversationsApi;
 use ControlResell\Generated\Api\CustomersApi;
 use ControlResell\Generated\Api\FavoritesApi;
+use ControlResell\Generated\Api\FilesApi;
 use ControlResell\Generated\Api\ItemsApi;
 use ControlResell\Generated\Api\MeApi;
+use ControlResell\Generated\Api\NotificationsApi;
 use ControlResell\Generated\Api\OrdersApi;
+use ControlResell\Generated\Api\SavedFiltersApi;
 use ControlResell\Generated\Api\WebhooksApi;
 use ControlResell\Generated\Configuration;
 use ControlResell\Internal\Middleware;
@@ -42,7 +47,7 @@ final class ControlResell
     public const API_KEY_VARIABLE = 'CONTROLRESELL_API_KEY';
 
     /** The version of this SDK. */
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.2.0';
 
     /** The `User-Agent` of every call. */
     public const USER_AGENT = 'controlresell-php/' . self::VERSION;
@@ -73,6 +78,21 @@ final class ControlResell
 
     /** The seller's webhook endpoints, their secrets and deliveries, and the events of the last 7 days. */
     public readonly WebhooksApi $webhooks;
+
+    /** The seller's notification settings. */
+    public readonly NotificationsApi $notifications;
+
+    /** The seller's activity feed, most recent first (`listAllActivity()` iterates it). */
+    public readonly ActivityApi $activity;
+
+    /** The seller's saved filters. */
+    public readonly SavedFiltersApi $savedFilters;
+
+    /** The photos of the seller's library: register a file, import one from an address, read one (`items:write`, `items:read`). */
+    public readonly FilesApi $files;
+
+    /** The AI photos of the seller's items: the offer, the generated photos to keep or discard, the republication backgrounds. */
+    public readonly AiPhotosApi $aiPhotos;
 
     /** The Guzzle client every API of this client uses, with the retries, the key and the error mapping. */
     public readonly Client $httpClient;
@@ -123,6 +143,11 @@ final class ControlResell
         $this->favorites = new FavoritesApi($this->httpClient, $config);
         $this->catalogs = new CatalogsApi($this->httpClient, $config);
         $this->webhooks = new WebhooksApi($this->httpClient, $config);
+        $this->notifications = new NotificationsApi($this->httpClient, $config);
+        $this->activity = new ActivityApi($this->httpClient, $config);
+        $this->savedFilters = new SavedFiltersApi($this->httpClient, $config);
+        $this->files = new FilesApi($this->httpClient, $config);
+        $this->aiPhotos = new AiPhotosApi($this->httpClient, $config);
     }
 
     /**

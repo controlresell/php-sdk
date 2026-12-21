@@ -11,6 +11,8 @@ composer require controlresell/sdk
 ```php
 use ControlResell\ControlResell;
 use ControlResell\Exception\NotFoundException;
+use ControlResell\Generated\Model\AnswerOfferRequest;
+use ControlResell\Generated\Model\FileImportRequest;
 use ControlResell\Generated\Model\ItemCreateRequest;
 use ControlResell\Generated\Model\PublishRequest;
 
@@ -47,6 +49,19 @@ try {
 foreach ($client->listAllWebhookEvents(types: ['item.sold']) as $event) {
     echo $event->getType(), "\n";
 }
+
+// Account, notifications, activity, AI (new in 1.2.0): every API is a property of the client, every POST gets its Idempotency-Key.
+$client->me->getSubscription(); // also updateMe, cancelSubscription, pauseSubscription, getGoals, updateGoals
+$client->notifications->getNotificationSettings(); // and updateNotificationSettings
+foreach ($client->listAllActivity(accountId: '<account id>') as $entry) { // also listAllItemHistory(42), listAllSavedFilters(), listAllAiPhotos(42)
+    echo $entry->getKind(), "\n";
+}
+$client->items->analyzeItem(42); // also getItemAnalysis, updateItemListings, cancelItemAction, updatePlatformListing, getItemPriceEstimation, simulatePurchasePrices, applyPurchasePrices, createItemFromPhotos
+$client->accounts->deleteAccount('<account id>', '<account name>'); // irreversible; also unlockAccount, liftAccountRestriction, getClosetPromotion, setClosetPromotionAuto
+$client->conversations->answerOffer('<conversation id>', '<offer id>', new AnswerOfferRequest(['accept' => true])); // also setConversationAi, requestShippingExtension, listConversationItems
+$client->orders->makeOrderInvoice('<order id>'); // also getLabelSettings, updateLabelSettings
+$client->files->importFile(new FileImportRequest(['url' => 'https://example.com/jacket.jpg'])); // also files->uploadFile, getFile
+$client->aiPhotos->keepAiPhoto('<ai photo id>'); // also getAiPhotoOffer, createAiPhoto, getAiPhoto, discardAiPhoto, listAiRepublicationBackgrounds
 ```
 
 Built in:

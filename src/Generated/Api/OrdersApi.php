@@ -74,6 +74,9 @@ class OrdersApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
+        'getLabelSettings' => [
+            'application/json',
+        ],
         'getOrder' => [
             'application/json',
         ],
@@ -84,6 +87,12 @@ class OrdersApi
             'application/json',
         ],
         'listOrders' => [
+            'application/json',
+        ],
+        'makeOrderInvoice' => [
+            'application/json',
+        ],
+        'updateLabelSettings' => [
             'application/json',
         ],
     ];
@@ -132,6 +141,332 @@ class OrdersApi
     public function getConfig()
     {
         return $this->config;
+    }
+
+    /**
+     * Operation getLabelSettings
+     *
+     * Read the seller&#39;s shipping label settings
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getLabelSettings'] to see the possible values for this operation
+     *
+     * @throws \ControlResell\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ControlResell\Generated\Model\LabelSettings|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse
+     */
+    public function getLabelSettings(string $contentType = self::contentTypes['getLabelSettings'][0])
+    {
+        list($response) = $this->getLabelSettingsWithHttpInfo($contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getLabelSettingsWithHttpInfo
+     *
+     * Read the seller&#39;s shipping label settings
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getLabelSettings'] to see the possible values for this operation
+     *
+     * @throws \ControlResell\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ControlResell\Generated\Model\LabelSettings|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getLabelSettingsWithHttpInfo(string $contentType = self::contentTypes['getLabelSettings'][0])
+    {
+        $request = $this->getLabelSettingsRequest($contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\LabelSettings',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 402:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\ControlResell\Generated\Model\LabelSettings',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\LabelSettings',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 402:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getLabelSettingsAsync
+     *
+     * Read the seller&#39;s shipping label settings
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getLabelSettings'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getLabelSettingsAsync(string $contentType = self::contentTypes['getLabelSettings'][0])
+    {
+        return $this->getLabelSettingsAsyncWithHttpInfo($contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getLabelSettingsAsyncWithHttpInfo
+     *
+     * Read the seller&#39;s shipping label settings
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getLabelSettings'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getLabelSettingsAsyncWithHttpInfo(string $contentType = self::contentTypes['getLabelSettings'][0])
+    {
+        $returnType = '\ControlResell\Generated\Model\LabelSettings';
+        $request = $this->getLabelSettingsRequest($contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getLabelSettings'
+     *
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getLabelSettings'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getLabelSettingsRequest(string $contentType = self::contentTypes['getLabelSettings'][0])
+    {
+
+
+        $resourcePath = '/api/public/v1/orders/label-settings';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
     }
 
     /**
@@ -1307,7 +1642,7 @@ class OrdersApi
      *
      * @param  int|null $limit Page size, 1 to 100 (50 by default). (optional, default to 50)
      * @param  string|null $cursor The &#x60;nextCursor&#x60; of the previous page. (optional)
-     * @param  string|null $bucket &#x60;to_send&#x60;: the sales to ship (with their label, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
+     * @param  string|null $bucket &#x60;to_send&#x60;: the sales to ship (with their label and sold within the last 21 days, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
      * @param  string|null $platform Only the orders of the seller&#39;s accounts on this marketplace, as &#x60;GET /accounts&#x60; names it (&#x60;VINTED&#x60;, &#x60;SHOPIFY&#x60;, &#x60;EBAY&#x60;...). (optional)
      * @param  string|null $account_id Only the orders of this marketplace account (&#x60;GET /accounts&#x60;). (optional)
      * @param  \DateTime|null $from Only the orders dated at or after this instant (inclusive), ISO-8601 with its offset, such as &#x60;2026-10-01T00:00:00Z&#x60;. (optional)
@@ -1331,7 +1666,7 @@ class OrdersApi
      *
      * @param  int|null $limit Page size, 1 to 100 (50 by default). (optional, default to 50)
      * @param  string|null $cursor The &#x60;nextCursor&#x60; of the previous page. (optional)
-     * @param  string|null $bucket &#x60;to_send&#x60;: the sales to ship (with their label, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
+     * @param  string|null $bucket &#x60;to_send&#x60;: the sales to ship (with their label and sold within the last 21 days, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
      * @param  string|null $platform Only the orders of the seller&#39;s accounts on this marketplace, as &#x60;GET /accounts&#x60; names it (&#x60;VINTED&#x60;, &#x60;SHOPIFY&#x60;, &#x60;EBAY&#x60;...). (optional)
      * @param  string|null $account_id Only the orders of this marketplace account (&#x60;GET /accounts&#x60;). (optional)
      * @param  \DateTime|null $from Only the orders dated at or after this instant (inclusive), ISO-8601 with its offset, such as &#x60;2026-10-01T00:00:00Z&#x60;. (optional)
@@ -1520,7 +1855,7 @@ class OrdersApi
      *
      * @param  int|null $limit Page size, 1 to 100 (50 by default). (optional, default to 50)
      * @param  string|null $cursor The &#x60;nextCursor&#x60; of the previous page. (optional)
-     * @param  string|null $bucket &#x60;to_send&#x60;: the sales to ship (with their label, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
+     * @param  string|null $bucket &#x60;to_send&#x60;: the sales to ship (with their label and sold within the last 21 days, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
      * @param  string|null $platform Only the orders of the seller&#39;s accounts on this marketplace, as &#x60;GET /accounts&#x60; names it (&#x60;VINTED&#x60;, &#x60;SHOPIFY&#x60;, &#x60;EBAY&#x60;...). (optional)
      * @param  string|null $account_id Only the orders of this marketplace account (&#x60;GET /accounts&#x60;). (optional)
      * @param  \DateTime|null $from Only the orders dated at or after this instant (inclusive), ISO-8601 with its offset, such as &#x60;2026-10-01T00:00:00Z&#x60;. (optional)
@@ -1547,7 +1882,7 @@ class OrdersApi
      *
      * @param  int|null $limit Page size, 1 to 100 (50 by default). (optional, default to 50)
      * @param  string|null $cursor The &#x60;nextCursor&#x60; of the previous page. (optional)
-     * @param  string|null $bucket &#x60;to_send&#x60;: the sales to ship (with their label, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
+     * @param  string|null $bucket &#x60;to_send&#x60;: the sales to ship (with their label and sold within the last 21 days, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
      * @param  string|null $platform Only the orders of the seller&#39;s accounts on this marketplace, as &#x60;GET /accounts&#x60; names it (&#x60;VINTED&#x60;, &#x60;SHOPIFY&#x60;, &#x60;EBAY&#x60;...). (optional)
      * @param  string|null $account_id Only the orders of this marketplace account (&#x60;GET /accounts&#x60;). (optional)
      * @param  \DateTime|null $from Only the orders dated at or after this instant (inclusive), ISO-8601 with its offset, such as &#x60;2026-10-01T00:00:00Z&#x60;. (optional)
@@ -1603,7 +1938,7 @@ class OrdersApi
      *
      * @param  int|null $limit Page size, 1 to 100 (50 by default). (optional, default to 50)
      * @param  string|null $cursor The &#x60;nextCursor&#x60; of the previous page. (optional)
-     * @param  string|null $bucket &#x60;to_send&#x60;: the sales to ship (with their label, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
+     * @param  string|null $bucket &#x60;to_send&#x60;: the sales to ship (with their label and sold within the last 21 days, or paid on a marketplace that ships without one); &#x60;to_pickup&#x60;: the purchases waiting at a pickup point. Every order when absent. (optional)
      * @param  string|null $platform Only the orders of the seller&#39;s accounts on this marketplace, as &#x60;GET /accounts&#x60; names it (&#x60;VINTED&#x60;, &#x60;SHOPIFY&#x60;, &#x60;EBAY&#x60;...). (optional)
      * @param  string|null $account_id Only the orders of this marketplace account (&#x60;GET /accounts&#x60;). (optional)
      * @param  \DateTime|null $from Only the orders dated at or after this instant (inclusive), ISO-8601 with its offset, such as &#x60;2026-10-01T00:00:00Z&#x60;. (optional)
@@ -1759,6 +2094,813 @@ class OrdersApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation makeOrderInvoice
+     *
+     * Make the invoice of an order, or make it again
+     *
+     * @param  string $id The order&#39;s identifier, a UUID. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['makeOrderInvoice'] to see the possible values for this operation
+     *
+     * @throws \ControlResell\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ControlResell\Generated\Model\OrderInvoice|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse
+     */
+    public function makeOrderInvoice($id, string $contentType = self::contentTypes['makeOrderInvoice'][0])
+    {
+        list($response) = $this->makeOrderInvoiceWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation makeOrderInvoiceWithHttpInfo
+     *
+     * Make the invoice of an order, or make it again
+     *
+     * @param  string $id The order&#39;s identifier, a UUID. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['makeOrderInvoice'] to see the possible values for this operation
+     *
+     * @throws \ControlResell\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ControlResell\Generated\Model\OrderInvoice|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function makeOrderInvoiceWithHttpInfo($id, string $contentType = self::contentTypes['makeOrderInvoice'][0])
+    {
+        $request = $this->makeOrderInvoiceRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\OrderInvoice',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 402:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\ControlResell\Generated\Model\OrderInvoice',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\OrderInvoice',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 402:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation makeOrderInvoiceAsync
+     *
+     * Make the invoice of an order, or make it again
+     *
+     * @param  string $id The order&#39;s identifier, a UUID. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['makeOrderInvoice'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function makeOrderInvoiceAsync($id, string $contentType = self::contentTypes['makeOrderInvoice'][0])
+    {
+        return $this->makeOrderInvoiceAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation makeOrderInvoiceAsyncWithHttpInfo
+     *
+     * Make the invoice of an order, or make it again
+     *
+     * @param  string $id The order&#39;s identifier, a UUID. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['makeOrderInvoice'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function makeOrderInvoiceAsyncWithHttpInfo($id, string $contentType = self::contentTypes['makeOrderInvoice'][0])
+    {
+        $returnType = '\ControlResell\Generated\Model\OrderInvoice';
+        $request = $this->makeOrderInvoiceRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'makeOrderInvoice'
+     *
+     * @param  string $id The order&#39;s identifier, a UUID. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['makeOrderInvoice'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function makeOrderInvoiceRequest($id, string $contentType = self::contentTypes['makeOrderInvoice'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling makeOrderInvoice'
+            );
+        }
+
+
+        $resourcePath = '/api/public/v1/orders/{id}/invoice';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateLabelSettings
+     *
+     * Replace the seller&#39;s shipping label settings
+     *
+     * @param  \ControlResell\Generated\Model\LabelSettingsUpdateRequest $label_settings_update_request label_settings_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateLabelSettings'] to see the possible values for this operation
+     *
+     * @throws \ControlResell\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ControlResell\Generated\Model\LabelSettings|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse
+     */
+    public function updateLabelSettings($label_settings_update_request, string $contentType = self::contentTypes['updateLabelSettings'][0])
+    {
+        list($response) = $this->updateLabelSettingsWithHttpInfo($label_settings_update_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation updateLabelSettingsWithHttpInfo
+     *
+     * Replace the seller&#39;s shipping label settings
+     *
+     * @param  \ControlResell\Generated\Model\LabelSettingsUpdateRequest $label_settings_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateLabelSettings'] to see the possible values for this operation
+     *
+     * @throws \ControlResell\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ControlResell\Generated\Model\LabelSettings|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse|\ControlResell\Generated\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateLabelSettingsWithHttpInfo($label_settings_update_request, string $contentType = self::contentTypes['updateLabelSettings'][0])
+    {
+        $request = $this->updateLabelSettingsRequest($label_settings_update_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\LabelSettings',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 402:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                default:
+                    return $this->handleResponseWithDataType(
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\ControlResell\Generated\Model\LabelSettings',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\LabelSettings',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 402:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                default:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ControlResell\Generated\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateLabelSettingsAsync
+     *
+     * Replace the seller&#39;s shipping label settings
+     *
+     * @param  \ControlResell\Generated\Model\LabelSettingsUpdateRequest $label_settings_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateLabelSettings'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateLabelSettingsAsync($label_settings_update_request, string $contentType = self::contentTypes['updateLabelSettings'][0])
+    {
+        return $this->updateLabelSettingsAsyncWithHttpInfo($label_settings_update_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateLabelSettingsAsyncWithHttpInfo
+     *
+     * Replace the seller&#39;s shipping label settings
+     *
+     * @param  \ControlResell\Generated\Model\LabelSettingsUpdateRequest $label_settings_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateLabelSettings'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateLabelSettingsAsyncWithHttpInfo($label_settings_update_request, string $contentType = self::contentTypes['updateLabelSettings'][0])
+    {
+        $returnType = '\ControlResell\Generated\Model\LabelSettings';
+        $request = $this->updateLabelSettingsRequest($label_settings_update_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateLabelSettings'
+     *
+     * @param  \ControlResell\Generated\Model\LabelSettingsUpdateRequest $label_settings_update_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateLabelSettings'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateLabelSettingsRequest($label_settings_update_request, string $contentType = self::contentTypes['updateLabelSettings'][0])
+    {
+
+        // verify the required parameter 'label_settings_update_request' is set
+        if ($label_settings_update_request === null || (is_array($label_settings_update_request) && count($label_settings_update_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $label_settings_update_request when calling updateLabelSettings'
+            );
+        }
+
+
+        $resourcePath = '/api/public/v1/orders/label-settings';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($label_settings_update_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($label_settings_update_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $label_settings_update_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
